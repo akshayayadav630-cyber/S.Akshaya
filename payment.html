@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment | MERN Event Ticketing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="backgroundAnimation"></canvas>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">M</div>
+      <div>
+        <h1>MERN Event Ticketing</h1>
+        <p>Payment Page</p>
+      </div>
+    </div>
+    <nav>
+      <a href="events.html">Events</a>
+      <a href="my-bookings.html">My Bookings</a>
+    </nav>
+    <div class="user-actions">
+      <span id="welcomeUser"></span>
+      <button class="ghost small" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+  <main>
+    <section class="booking-panel">
+      <h2 class="section-title">Payment</h2>
+      <div class="panel-grid">
+        <div class="payment-box">
+          <h3>Scan & Pay</h3>
+          <p>Total Amount: <strong id="payAmount">Rs. 0</strong></p>
+          <img id="generatedQr" alt="Generated UPI QR" class="upi-image">
+          <label for="upiIdInput">Receiver UPI ID</label>
+          <input id="upiIdInput" type="text" value="akshaya@upi">
+          <button class="cta" id="generateQrBtn">Generate / Refresh QR</button>
+          <a id="openUpiBtn" class="ghost upi-link" href="#" target="_blank" rel="noopener">Open in UPI App</a>
+          <label for="paymentRef">Payment ID (UTR / Ref No)</label>
+          <input id="paymentRef" type="text" placeholder="Enter payment reference id">
+          <button class="cta" id="verifyPaymentBtn">Verify & Confirm Booking</button>
+          <p id="statusText" class="status">Complete payment and enter payment id.</p>
+        </div>
+        <aside class="summary">
+          <h3>Booking Summary</h3>
+          <p><span>Event:</span><strong id="summaryEvent">-</strong></p>
+          <p><span>Price:</span><strong id="summaryPrice">Rs. 0</strong></p>
+          <p><span>Tickets:</span><strong id="summaryCount">0</strong></p>
+          <p class="total"><span>Total:</span><strong id="summaryTotal">Rs. 0</strong></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
